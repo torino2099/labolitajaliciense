@@ -53,3 +53,9 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 Object.keys(nombres).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
 }
 })();
+
+/* Botón de voz del anuncio (sin autoplay) */
+(function(){
+  var b=document.getElementById("btnVozAnuncio"),a=document.getElementById("audioAnuncio");
+  if(b&&a){b.addEventListener("click",function(){a.currentTime=0;a.play();});}
+})();
