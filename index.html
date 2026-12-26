@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Bolita Jalisciense</title>
 <meta name="description" content="La Bolita Jalisciense: sorteos reales entre amigos. Reserva tus boletos con tu número de celular.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="La Bolita Jalisciense · Sorteos reales entre amigos">
+<meta property="og:description" content="Reserva tus boletos en minutos solo con tu celular, paga de forma segura y descarga tu boleto. Números únicos garantizados por el sistema.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.jpg">
 <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
 <meta name="color-scheme" content="light dark">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f6f5fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08071a" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,25 +27,35 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header><div class="w"><img id="imgLogo" class="logo-img" src="assets/logo.jpg" alt="Logo de La Bolita Jalisciense"><nav class="nav" aria-label="Principal"><a href="#como">Cómo participar</a><a href="#wa">WhatsApp</a><button type="button" class="btn-install alt" id="btnInstall" hidden>📲 Instalar app</button><a class="btn-buy" href="#compra">Comprar boletos</a></nav><button class="alt sans" id="btnOut" style="margin:0;padding:8px 14px;font-size:14px" hidden>Cerrar sesión</button></div></header>
-
+<header><div class="w">
+<a class="brand" href="#inicio" aria-label="La Bolita Jalisciense, ir al inicio"><img id="imgLogo" class="logo-img" src="assets/logo.jpg" alt="Logo de La Bolita Jalisciense"><span class="brand-t">La Bolita <b>Jalisciense</b></span></a>
+<button type="button" class="btn-menu" id="btnMenu" aria-expanded="false" aria-controls="menuPrincipal" aria-label="Abrir menú">☰<span>Menú</span></button>
+<nav class="nav" id="menuPrincipal" aria-label="Principal">
+<a href="#inicio">Inicio</a><a href="#rifasS">Sorteos</a><a href="#como">Cómo participar</a><a href="#beneficios">Beneficios</a><a href="#transparencia">Transparencia</a><a href="#preguntas">Preguntas</a><a href="#wa">WhatsApp</a>
+<button type="button" class="btn-install alt" id="btnInstall" hidden>📲 Instalar app</button>
+<a class="btn-buy" href="#compra">🎟️ Comprar boletos</a>
+</nav>
+<button class="alt sans" id="btnOut" style="margin:0;padding:8px 14px;font-size:14px" hidden>Cerrar sesión</button>
+</div>
+<div class="ruta" aria-label="Ruta de navegación"><div class="w">Estás en: <b id="rutaActual">Inicio</b> · <a href="#compra">Ir directo a comprar boletos →</a></div></div>
+</header>
 <div class="w">
 <div id="modoBanner" class="ok hide" style="margin-top:14px"></div>
-<div class="hero">
+<div class="hero" id="inicio">
 <div class="hero-media"><img id="imgHero" class="hero-img" src="assets/hero.jpg" alt="Gran sorteo de premios extraordinarios: auto, consolas, laptops y dinero en efectivo"></div>
 <div class="hero-copy">
 <h1 id="hTit">La Bolita Jalisciense</h1>
+<p class="hero-kicker">🎱 Sorteos reales entre amigos · Jalisco</p>
 <p id="heroP">Rifa con boletos del 00000001 al 99999999. Entra solo con tu número de celular, reserva tus boletos y sube tu comprobante de pago.</p>
+<p class="hero-sub">Tu número es <b>único</b>: el sistema lo aparta para ti en cuanto reservas y nadie más puede tomarlo. Sin contraseñas, sin filas y con tu boleto descargable en cuanto tu pago se valida.</p>
 <div class="price" id="precio">$1.50 MXN<small>por boleto</small></div>
 <div class="hero-cta"><a class="btn-cta" href="#compra">Comprar boletos</a><a class="btn-ghost" href="#como">¿Cómo participar?</a></div>
-<ul class="chips"><li>Sin contraseña</li><li>Pago revisado por el administrador</li><li>Boleto descargable</li></ul>
+<ul class="chips"><li>Sin contraseña</li><li>Número único garantizado</li><li>Pago revisado por el administrador</li><li>Boleto descargable</li><li>Apartado por 24 horas</li></ul>
+<div class="trust"><img src="assets/icono-escudo.svg" alt="" width="34" height="34"><p><b>Compra protegida:</b> el precio lo calcula el servidor, tus comprobantes se guardan en un espacio privado y solo el administrador puede verlos.</p></div>
 </div>
 </div>
-
 <section id="rifasS" class="hide"><h2>Rifas disponibles</h2><div class="grid" id="rifasG"></div></section>
-
 <section id="infoS" class="hide"><h2>La rifa</h2><div class="grid" id="info"></div></section>
-
 <section id="como">
 <h2>¿Cómo participar?</h2>
 <div class="grid">
@@ -49,7 +65,6 @@
 <div class="card"><span class="n">4</span><h3>Confirmación</h3><p>El administrador revisa tu pago. Si lo valida, tus boletos quedan confirmados; si lo rechaza, los números se liberan.</p></div>
 </div>
 </section>
-
 <section id="adm" class="hide">
 <h2>Panel de administración</h2>
 <div class="row" id="aTabs" style="margin-bottom:12px"></div>
@@ -146,7 +161,6 @@
 <div class="card hide" data-t="imagenes"><h3 style="margin:0 0 4px">Imágenes</h3><div id="aImg"></div><div class="note" id="aMsgI"></div></div>
 <div class="card hide" data-t="versiones"><h3 style="margin:0 0 8px">Historial de versiones (últimas 10)</h3><div id="aHist"></div></div>
 </section>
-
 <section id="compra">
 <h2>Compra tus boletos</h2>
 <div class="card">
@@ -187,7 +201,6 @@
 <div id="pagoBox"></div>
 <p class="note">Formato de moneda $X.XX MXN. El precio de una reserva queda congelado al momento de crearla.</p>
 </section>
-
 <section>
 <h2>Estados de tu reserva</h2>
 <div class="grid">
@@ -198,7 +211,86 @@
 </div>
 </section>
 <section id="reglasS" class="hide"><h2>Reglamento</h2><div class="card"><div id="reglasT" style="white-space:pre-wrap"></div></div></section>
-
+<section id="beneficios">
+<p class="eyebrow">Por qué participar aquí</p>
+<h2>Beneficios de jugar en La Bolita Jalisciense</h2>
+<p class="lead">La Bolita Jalisciense nació con una idea sencilla: que participar en un sorteo entre amigos fuera tan fácil como mandar un mensaje, pero con el orden y la seriedad de un sistema profesional. Nada de listas en papel que se pierden, nada de números repetidos vendidos dos veces, nada de «yo te aparté ese número» sin comprobante. Aquí cada boleto existe una sola vez, cada reserva tiene su código y cada pago queda registrado.</p>
+<div class="grid">
+<div class="card ben"><img src="assets/icono-boleto.svg" alt="" width="56" height="56"><h3>Tu número, solo tuyo</h3><p>En el momento en que aceptas tu reserva, el sistema bloquea tus números para cualquier otra persona. La base de datos impide físicamente que dos participantes tengan el mismo número activo en el mismo sorteo, así que tu boleto nunca compite contra un duplicado.</p></div>
+<div class="card ben"><img src="assets/icono-celular.svg" alt="" width="56" height="56"><h3>Sin contraseñas ni registros eternos</h3><p>Entras solo con tu número de celular de 10 dígitos. No tienes que crear cuentas, memorizar claves ni llenar formularios largos: escribes tu número y tus reservas aparecen. Si es tu primera vez, tu perfil se crea automáticamente.</p></div>
+<div class="card ben"><img src="assets/icono-pago.svg" alt="" width="56" height="56"><h3>Paga como te quede cómodo</h3><p>Puedes pagar por transferencia, con enlace de pago o, cuando está activo, directamente con Mercado Pago. Dentro de tu reserva verás el monto exacto y tu código como concepto, con botones para copiarlos sin equivocarte en un solo dígito.</p></div>
+<div class="card ben"><img src="assets/icono-escudo.svg" alt="" width="56" height="56"><h3>Comprobantes privados</h3><p>La foto o PDF de tu pago se guarda en un espacio privado de almacenamiento. No es público, no aparece en buscadores y solo la cuenta administradora puede abrirlo para validar tu compra.</p></div>
+<div class="card ben"><img src="assets/icono-trofeo.svg" alt="" width="56" height="56"><h3>Boleto descargable al instante</h3><p>En cuanto tu pago se valida, puedes descargar tu boleto con tus números, la fecha y la hora de compra. Guárdalo en tu celular o compártelo: es tu respaldo de que participas.</p></div>
+<div class="card ben"><img src="assets/icono-comunidad.svg" alt="" width="56" height="56"><h3>Comunidad informada</h3><p>En el canal oficial de WhatsApp se anuncian los sorteos, las fechas y los resultados. Así no dependes de que alguien te reenvíe un mensaje: la información te llega directo de la fuente.</p></div>
+</div>
+<p>Además, el precio de tu reserva queda <b>congelado</b> al momento de crearla: si el precio por boleto cambia después, tu reserva conserva el monto con el que apartaste. Y si por algo no alcanzas a pagar, no pasa nada grave: tu apartado dura 24 horas y, si vence, los números se liberan solos y puedes reservar de nuevo cuando quieras, sin penalizaciones ni reclamos.</p>
+</section>
+<section id="transparencia">
+<p class="eyebrow">Confianza y reglas claras</p>
+<h2>Transparencia: así cuidamos tu dinero y tus números</h2>
+<div class="split">
+<div>
+<p class="lead">Sabemos que en una rifa la confianza lo es todo. Por eso La Bolita Jalisciense funciona con reglas visibles y con un sistema que deja registro de cada paso, desde que apartas tus números hasta que se anuncia al ganador.</p>
+<h3>El precio no se puede alterar</h3>
+<p>El monto de tu compra lo calcula el servidor a partir del precio oficial del sorteo y la cantidad de boletos que elegiste. Aunque alguien manipulara su navegador, no podría cambiar el precio ni pagarse a sí mismo un descuento: la base de datos es la que manda.</p>
+<h3>Cada reserva tiene su código</h3>
+<p>Al reservar recibes un código único que identifica tu compra. Ese código es el concepto que debes poner en tu transferencia, y es la llave con la que el administrador localiza tu pago entre todos los demás. Sin código no hay confusiones entre pagos parecidos.</p>
+<h3>Estados claros, sin sorpresas</h3>
+<p>Tu reserva siempre muestra en qué punto está: pendiente de pago, en revisión, validada, rechazada o expirada. No tienes que adivinar si tu dinero llegó: entras con tu celular y lo ves. Si un pago se rechaza, tus números se liberan al instante y puedes intentarlo de nuevo.</p>
+<h3>Datos protegidos</h3>
+<p>El público no puede leer ni modificar las tablas de reservas: solo puede usar las funciones diseñadas para reservar, consultar sus propias reservas y subir su comprobante. El panel de administración exige correo y contraseña, y las reglas de seguridad de la base de datos impiden que cualquier otra cuenta vea comprobantes, cambie precios o toque los sorteos.</p>
+</div>
+<div class="card nota-segura">
+<img src="assets/icono-transparencia.svg" alt="" width="72" height="72">
+<h3>Antes de pagar, verifica siempre</h3>
+<ul>
+<li>Que el monto coincida con el total de tu reserva.</li>
+<li>Que el concepto sea tu código de reserva, tal cual aparece.</li>
+<li>Que la cuenta destino sea la que muestra esta página dentro de tu reserva.</li>
+<li>Que nadie te pida pagar a una cuenta distinta por mensaje privado.</li>
+</ul>
+<p>Si algo no coincide, no pagues y pregunta primero por el canal oficial de WhatsApp. Tu dinero vale más que la prisa.</p>
+<a class="btn-cta" href="#compra">Reservar mis boletos</a>
+</div>
+</div>
+</section>
+<section id="historia">
+<p class="eyebrow">Nuestra historia</p>
+<h2>De la lista en papel al sorteo digital</h2>
+<p class="lead">En Jalisco, como en todo México, las rifas entre amigos son una tradición: la lista que pasa de mano en mano, el número que se aparta de palabra y la emoción de esperar el resultado. La Bolita Jalisciense conserva esa emoción, pero le quita lo que siempre salía mal: los números repetidos, los apartados olvidados y los pagos que nadie encontraba.</p>
+<p>Hoy el proceso completo vive en esta página. Eliges cuántos boletos quieres, el sistema te propone números al azar (y puedes cambiarlos las veces que quieras antes de aceptar), quedan apartados a tu nombre por 24 horas y subes tu comprobante desde el mismo celular. El administrador revisa cada pago y, al validarlo, tus boletos quedan confirmados con fecha y hora. Todo queda registrado, todo se puede consultar y nadie depende de la memoria de nadie.</p>
+<p>El objetivo de la página es uno solo: <b>que participar sea fácil, que pagar sea seguro y que el resultado sea incuestionable</b>. Por eso cada sorteo muestra su premio, su fecha y su precio antes de que reserves, y por eso los anuncios importantes se publican en el canal oficial de WhatsApp, donde quedan a la vista de toda la comunidad.</p>
+<div class="grid">
+<div class="card"><h3>🎯 Nuestro objetivo</h3><p>Sorteos entre amigos con orden profesional: números únicos, pagos verificados y resultados anunciados en público.</p></div>
+<div class="card"><h3>🤝 Nuestro compromiso</h3><p>Reglas claras antes de vender, estados de reserva visibles en todo momento y comprobantes tratados como información privada.</p></div>
+<div class="card"><h3>📲 Nuestra comunidad</h3><p>Participantes que se enteran por el canal oficial, reservan desde su celular y descargan su boleto sin salir de casa.</p></div>
+</div>
+</section>
+<section id="preguntas">
+<p class="eyebrow">Resuelve tus dudas</p>
+<h2>Preguntas frecuentes</h2>
+<div class="faq">
+<details><summary>¿Necesito crear una cuenta o contraseña?</summary><p>No. Solo escribes tu número de celular de 10 dígitos y entras. Tus reservas quedan ligadas a ese número, así que usa siempre el mismo para verlas todas.</p></details>
+<details><summary>¿Puedo elegir mis números?</summary><p>El sistema te propone números al azar dentro del rango del sorteo. Si no te gustan, pulsa «Cambiar números» las veces que quieras antes de aceptar. Una vez que aceptas, esos números quedan apartados para ti.</p></details>
+<details><summary>¿Cuánto tiempo tengo para pagar?</summary><p>Tu apartado dura 24 horas desde que reservas. Si en ese tiempo no subes tu comprobante, la reserva expira y los números se liberan para otras personas. Puedes hacer una reserva nueva cuando quieras.</p></details>
+<details><summary>¿Cómo pago mis boletos?</summary><p>Dentro de tu reserva verás los datos para transferir (titular, cuenta o CLABE), el monto exacto y tu código como concepto, con botones para copiar. Si el cobro automático está activo, también podrás pagar con Mercado Pago y tu reserva se validará sola al aprobarse el pago.</p></details>
+<details><summary>¿Qué comprobante debo subir?</summary><p>Una foto o captura clara de tu transferencia, o el PDF del comprobante, en formato JPG, PNG, WebP o PDF de hasta 5 MB. Asegúrate de que se vea el monto y el concepto con tu código.</p></details>
+<details><summary>¿Cuándo quedan confirmados mis boletos?</summary><p>Cuando el administrador revisa tu comprobante y lo valida. El estado de tu reserva cambia a «Validado» y desde ahí puedes descargar tu boleto con fecha y hora de compra. Si el pago automático está activo, la validación puede ser inmediata.</p></details>
+<details><summary>¿Qué pasa si mi pago es rechazado?</summary><p>Tus números se liberan al instante y la reserva queda marcada como rechazada. Revisa que el monto y el concepto hayan sido correctos y, si quieres, haz una reserva nueva. Si crees que fue un error, pregunta por el canal oficial de WhatsApp con tu código a la mano.</p></details>
+<details><summary>¿Alguien más puede quedarse con mi número?</summary><p>No mientras tu reserva esté activa. El sistema bloquea tus números en cuanto reservas y la base de datos impide que el mismo número se venda dos veces en el mismo sorteo. Solo se libera si tu reserva expira, se rechaza o se cancela.</p></details>
+<details><summary>¿Dónde se anuncian los resultados?</summary><p>En el canal oficial de WhatsApp de La Bolita Jalisciense, cuyo código QR y botón están al final de esta página. Síguenos para enterarte de fechas, sorteos nuevos y ganadores.</p></details>
+<details><summary>¿Puedo participar desde cualquier celular?</summary><p>Sí. La página funciona en el navegador de cualquier celular, tableta o computadora, y también puedes instalarla como aplicación desde el botón «Instalar app» del menú para abrirla con un toque.</p></details>
+</div>
+</section>
+<section id="responsable">
+<p class="eyebrow">Juega con responsabilidad</p>
+<h2>Participa con medida</h2>
+<div class="card">
+<p>La Bolita Jalisciense es un sorteo de entretenimiento entre amigos. Participa solo con dinero que puedas destinar a diversión, nunca con dinero de gastos esenciales, y recuerda que ningún número tiene más probabilidad que otro: todos los boletos del rango participan en igualdad de condiciones.</p>
+<p>Este sitio es para personas mayores de edad. Si sientes que el juego deja de ser diversión, haz una pausa y busca apoyo. El organizador es responsable de contar con los permisos que la ley exija en su localidad para realizar sorteos; las bases de cada sorteo se publican en esta página y en el canal oficial.</p>
+<p><a href="#reglasS">Consulta el reglamento del sorteo</a> · <a href="#wa">Canal oficial de WhatsApp</a> · <a href="#compra">Comprar boletos</a></p>
+</div>
+</section>
 <section id="wa">
 <h2>Síguenos en WhatsApp</h2>
 <div class="card wa">
@@ -211,55 +303,25 @@
 </div>
 </section>
 </div>
-
 <div class="inst-dlg" id="instDlg" role="dialog" aria-modal="true" aria-labelledby="instTit" hidden>
 <div class="inst-card"><h3 id="instTit">Crea tu acceso directo</h3>
 <p>Instálala como app: se abre a pantalla completa, sin barra de direcciones, desde el icono de tu pantalla de inicio.</p>
 <ol id="instPasos"></ol>
 <button type="button" id="instOk">Entendido</button></div></div>
-
-<footer><div class="w"><span id="fTxt">La Bolita Jalisciense · Sorteos reales entre amigos</span><div id="fCt" style="margin-top:8px"></div></div></footer>
-
+<footer><div class="w">
+<nav class="foot-nav" aria-label="Menú del pie de página">
+<a href="#inicio">Inicio</a><a href="#rifasS">Sorteos</a><a href="#como">Cómo participar</a><a href="#beneficios">Beneficios</a><a href="#transparencia">Transparencia</a><a href="#preguntas">Preguntas frecuentes</a><a href="#compra">Comprar boletos</a><a href="#wa">WhatsApp</a>
+</nav>
+<span id="fTxt">La Bolita Jalisciense · Sorteos reales entre amigos</span><div id="fCt" style="margin-top:8px"></div>
+<p class="foot-legal">© La Bolita Jalisciense. Todos los derechos reservados. Participa con responsabilidad; solo mayores de edad.</p>
+</div></footer>
+<a class="btn-top" id="btnTop" href="#inicio" aria-label="Volver arriba" hidden>↑</a>
+<a class="btn-flotante" href="#compra">🎟️ Comprar boletos</a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/db-local.js"></script>
 <script src="js/db.js"></script>
 <script src="js/app.js"></script>
-<script>
-(function(){
-  var d=document.documentElement;
-  if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
-  var els=document.querySelectorAll("section,.hero-media,.hero-copy");
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06});
-  d.classList.add("js");
-  els.forEach(function(el){el.classList.add("rv");io.observe(el)});
-})();
-</script>
-<script>
-(function(){
-  var btn=document.getElementById("btnInstall"),dlg=document.getElementById("instDlg"),pasos=document.getElementById("instPasos"),ok=document.getElementById("instOk"),ev=null;
-  if(!btn||!dlg)return;
-  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
-  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-  if(standalone)return;
-  var ua=navigator.userAgent||"",ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/android/i.test(ua);
-  btn.hidden=false;
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e});
-  window.addEventListener("appinstalled",function(){btn.hidden=true;ev=null});
-  var S={ios:["Toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba) de Safari.","Elige <b>Añadir a pantalla de inicio</b>.","Toca <b>Añadir</b>. Si usas otro navegador, ábrela en Safari."],
-    android:["Abre el menú del navegador (<b>⋮</b>).","Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.","Confirma con <b>Instalar</b>."],
-    pc:["Busca el icono de <b>instalar</b> en la barra de direcciones (Chrome o Edge) o abre el menú <b>⋮</b>.","Elige <b>Instalar La Bolita Jalisciense</b>.","Confirma con <b>Instalar</b>."]};
-  var last=null;
-  function abrir(){var l=ios?S.ios:android?S.android:S.pc;pasos.innerHTML=l.map(function(t){return "<li>"+t+"</li>"}).join("");last=document.activeElement;dlg.hidden=false;ok.focus()}
-  function cerrar(){dlg.hidden=true;if(last&&last.focus)last.focus()}
-  btn.addEventListener("click",function(){
-    if(ev){var p=ev;ev=null;p.prompt();p.userChoice.catch(function(){});return}
-    abrir();
-  });
-  ok.addEventListener("click",cerrar);
-  dlg.addEventListener("click",function(e){if(e.target===dlg)cerrar()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dlg.hidden)cerrar()});
-})();
-</script>
+<script src="js/ui.js"></script>
 </body>
 </html>

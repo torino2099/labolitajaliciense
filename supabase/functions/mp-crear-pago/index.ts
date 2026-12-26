@@ -8,8 +8,12 @@
 // SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY ya los provee Supabase automáticamente.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
+// CORS: si SITE_URL está configurado, solo ese origen puede llamar la función
+// desde el navegador. Sin SITE_URL se permite cualquiera (la función igual
+// valida código+celular contra la base y el monto sale del servidor).
+const ORIGEN = (Deno.env.get("SITE_URL") || "").replace(/\/+$/, "");
 const CORS = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": ORIGEN || "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };

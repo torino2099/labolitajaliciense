@@ -167,3 +167,15 @@ Los datos se refrescan solos cada 20 segundos mientras la página está abierta.
 ## Licencia
 
 Código propietario — todos los derechos reservados (ver [`LICENSE`](LICENSE)). Verlo en GitHub no autoriza a copiarlo, modificarlo ni reutilizarlo sin permiso escrito del autor.
+
+## Actualización 2026-12-25: seguridad + marketing
+
+- **Si tu base ya está en operación**, ejecuta una sola vez `supabase/seguridad-extra.sql`
+  (anti-abuso de reservas, ruta de comprobante estricta, enlaces de pago solo https).
+  Es idempotente y no borra datos.
+- **Mercado Pago (opcional, recomendado):** guarda también el secreto `MP_WEBHOOK_SECRET`
+  (la clave secreta de firma de tu aplicación en Mercado Pago) en Edge Functions → Secrets
+  y vuelve a desplegar `mp-webhook` y `mp-crear-pago` con el código nuevo de este paquete.
+- La página ahora trae CSP, menú completo con hamburguesa en celular, secciones de
+  beneficios/transparencia/preguntas y botón flotante de compra. Tu `js/config.js`
+  actual se conserva tal cual (solo trae la clave publishable, pública por diseño).

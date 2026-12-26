@@ -21,6 +21,22 @@ async function manejar(req, E, sb, fetchFn) {
   const token = E("MP_ACCESS_TOKEN");
   if (!token) return new Response("sin token", { status: 503 });
 
+  // Firma del webhook (opcional pero recomendada): si guardas el secreto
+  // MP_WEBHOOK_SECRET en Edge Functions → Secrets, se exige la firma x-signature
+  // de Mercado Pago. Sin el secreto, se mantiene la verificación fuerte de abajo:
+  // consultar el pago directamente a Mercado Pago y no confiar en el aviso.
+  const secretoFirma = E("MP_WEBHOOK_SECRET");
+  if (secretoFirma) {
+    const firma = req.headers.get("x-signature") || "";
+    const reqId = req.headers.get("x-request-id") || "";
+    const partes = Object.fromEntries(firma.split(",").map((x) => x.trim().split("=")));
+    const manifiesto = "id:" + String(id).toLowerCase() + ";request-id:" + reqId + ";ts:" + (partes.ts || "") + ";";
+    const clave = await crypto.subtle.importKey("raw", new TextEncoder().encode(secretoFirma), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = await crypto.subtle.sign("HMAC", clave, new TextEncoder().encode(manifiesto));
+    const esperado = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (!partes.v1 || partes.v1 !== esperado) return new Response("firma inválida", { status: 401 });
+  }
+
   // Se consulta el pago real a Mercado Pago (lo que llegue en el aviso nunca se toma como cierto)
   const pr = await fetchFn("https://api.mercadopago.com/v1/payments/" + encodeURIComponent(id), { headers: { Authorization: "Bearer " + token } });
   if (pr.status === 404) return ok("pago no pertenece a esta cuenta");
